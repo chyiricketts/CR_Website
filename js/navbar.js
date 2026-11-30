@@ -6,6 +6,17 @@ document.addEventListener('partials:loaded', () => {
     navLeft.classList.toggle("active");
   });
 
+  // Highlight current page
+  const here = location.pathname.replace(/index\.html$/, "");
+  navLeft.querySelectorAll("a").forEach(link => {
+    const target = new URL(link.href, location.href);
+    if (target.origin !== location.origin) return;
+    const path = target.pathname.replace(/index\.html$/, "");
+    if (path === here || (path.endsWith("/blog/") && here.includes("/blog/"))) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+
   let lastScrollY = window.scrollY;
   const navbar = document.querySelector(".navigation");
 

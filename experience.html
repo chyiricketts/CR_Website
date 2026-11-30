@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-    <title>Chyi Ricketts | Experience</title>
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link href='https://fonts.googleapis.com/css?family=Varela Round' rel='stylesheet'>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chyi Ricketts | Experience</title>
+  <meta name="theme-color" content="#0b1016">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body>
@@ -16,111 +21,65 @@
 
   <main>
 
-    <canvas id="shapes"></canvas>
-    
-    <div class = "center-all">
-        
-        <div class = "title-text">
-            <h1>Chyi Ricketts</h1>
-            <div class="about-buttons">
-              <a href="files/RICKETTS_Chyi_Resume.pdf" target="_blank" class="btn btn-outline">Download Resume</a>
-              <a href="files/RICKETTS_Chyi_CV.pdf" target="_blank" class="btn btn-outline">Download CV</a>
-            </div>
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Experience</h1>
+        <div class="btn-row">
+          <a href="files/RICKETTS_Chyi_Resume.pdf" target="_blank" class="btn btn-primary">Download Resume</a>
+          <a href="files/RICKETTS_Chyi_CV.pdf" target="_blank" class="btn">Download CV</a>
         </div>
-    </div>
+      </div>
+    </header>
 
     <section class="info-section" id = "work-experience">
-        <div class="info-inner">
-          <h2>Experience</h2>
+        <div class="wrap">
+          <div class="track">
 
           <div class="info-item">
             <h3>Bioinformatics Analyst at Boston University</h3>
             <p class="info-meta">Zhang Lab • October 2026 – Present</p>
-            <ul>
-              <li>Benchmarking cellular segmentation software on the NuCLS dataset</li>
-              <li>H&E imaging and spatial transcriptomics analysis</li>
-            </ul>
+            <p class="info-project"><a href="blog/NuCLS_Segmentation/">Benchmarking Nucleus Segmentation on the NuCLS Dataset</a></p>
+            <p class="info-project">H&amp;E Imaging and Spatial Transcriptomics Analysis</p>
           </div>
 
           <div class="info-item">
             <h3>Postgraduate Researcher at Imperial College London</h3>
             <p class="info-meta">Ballester Lab • September 2025 – September 2026</p>
-
-            <p class="info-project"><a href="blog/Biomarker_Project/">Project: Multi-Omics Identification of a Novel Prognostic Biomarker in Glioblastoma Subtypes</a></p>
-            <ul>
-              <li>Applied multi-omics analysis (RNA-seq, DNA methylation, CNV, RPPA) to TCGA glioblastoma cohorts (n=600+), using Cox regression and Kaplan-Meier survival analyses to nominate ARSI as a candidate prognostic biomarker (<a href="https://github.com/chyiricketts/TCGA_NovelBiomarker" target="_blank">code</a>)</li>
-              <li>Identified subtype-specific survival associations in Mesenchymal GBM and characterized epigenetic upregulation of ARSI via CpG hypomethylation analysis</li>
-            </ul>
-
+            <p class="info-project"><a href="blog/Biomarker_Project/">Multi-Omics Identification of a Novel Prognostic Biomarker in Glioblastoma Subtypes</a></p>
             <p class="info-project"><a href="blog/MRes_Project/">Master's Thesis: Target-Specific Binding Affinity Prediction Scoring Functions in Lead Optimization</a></p>
-            <ul>
-              <li>Curated and preprocessed large-scale protein–ligand datasets (~100,000 complexes) across five cancer drug targets with RDKit and ECFP6 Tanimoto fingerprints</li>
-              <li>Built reproducible HPC benchmarking pipelines evaluating 100+ protein–ligand models across featurization schemes (AEV-PLIG, ECIF, PLEC) and learning algorithms (GATv2, XGBoost, Random Forest, SVM) (<a href="https://github.com/chyiricketts/Target-Specific_BAP_Prediction" target="_blank">code</a>)</li>
-              <li>Characterized a generalization–specificity trade-off in scoring functions for descriptor-based models and GNNs</li>
-            </ul>
           </div>
 
           <div class="info-item">
             <h3>Student Research Scholar at Duke Kunshan University</h3>
             <p class="info-meta">Huang Lab • May 2023 – May 2025</p>
-
             <p class="info-project"><a href="blog/SW_Project/">Thesis: Integrating Segmentation Software for Automated Cell Image Analysis in a Web-based Application</a></p>
-            <ul>
-              <li>Quantitatively benchmarked generic and fine-tuned Cellpose, ilastik, and SAM on self-generated RNAi-based HeLa cell imaging data using custom computational metrics</li>
-              <li>Developed an interactive <a href="https://sw-cellvis.onrender.com/" target="_blank">web-based visualization tool</a> for post-segmentation image analysis (<a href="https://github.com/chyiricketts/SW_CellVis" target="_blank">code</a>)</li>
-              <li>Authored a successful grant proposal to the Kunshan Supercomputing Center, securing 9 HPC nodes for the benchmarking work</li>
-            </ul>
-
-            <p class="info-project"><a href="blog/siRNA_Project/">Project: Pro-siRNA Library Construction for RNAi Genetic Screening</a></p>
-            <ul>
-              <li>Constructed a pro-siRNA library targeting multiple genes in parallel, streamlining an established purification protocol</li>
-              <li>Tested library knockdown of EGFP in HeLa-EGFP cells by reverse transfection, imaging with high-content screening and validating by flow cytometry</li>
-            </ul>
+            <p class="info-project"><a href="blog/siRNA_Project/">Pro-siRNA Library Construction for RNAi Genetic Screening</a></p>
           </div>
 
           <div class="info-item">
             <h3>Undergraduate Researcher at Duke University</h3>
-            <p class="info-meta">Di Talia Lab & Bagnat Lab • April 2022 – July 2024</p>
-
-            <p class="info-project">Project: DST Spark — Synchronized Clocks in Zebrafish Patterning</p>
-            <p class="info-meta">Di Talia Lab • May 2024 – July 2024</p>
-            <ul>
-              <li>Trained and benchmarked 10 Cellpose models to analyze oscillating ERK expression in embryonic zebrafish notochords</li>
-              <li>Imaged zebrafish notochords 1–8 days post-fertilization and analyzed oscillating ERK expression from confocal images</li>
-            </ul>
-
-            <p class="info-project">Project: Protein Function in the Zebrafish Interstitial Lumen</p>
-            <p class="info-meta">Bagnat Lab • April 2022 – June 2022</p>
-            <ul>
-              <li>Applied CRISPR/Cas9-assisted knock-in tagging to examine proteins involved in packaging and transporting nutrients in the zebrafish interstitial lumen</li>
-              <li>Performed embryo microinjection, PCR, gel electrophoresis, and fluorescence microscopy screening of injected embryos</li>
-              <li>Maintained mutant zebrafish lines and laboratory stocks using standard aseptic technique</li>
-            </ul>
+            <p class="info-meta">Di Talia Lab &amp; Bagnat Lab • April 2022 – July 2024</p>
+            <p class="info-project">DST Spark: Synchronized Clocks in Zebrafish Patterning</p>
+            <p class="info-project">Protein Function in the Zebrafish Interstitial Lumen</p>
           </div>
 
           <div class="info-item">
             <h3>Student Worker at DNAS (Division of Natural and Applied Sciences)</h3>
             <p class="info-meta">Duke Kunshan University • May 2023 – December 2023</p>
-            <ul>
-              <li>Updated and maintained the DNAS departmental website, implementing user feedback-driven improvements to interface design, page load efficiency, and site structure using WordPress, Python, HTML/CSS, and JS</li>
-            </ul>
+            <p class="info-project">Departmental Website Maintenance and Redesign</p>
           </div>
 
           <div class="info-item">
             <h3>Research Assistant at IRB (Institute for Research in Biomedicine) Barcelona</h3>
             <p class="info-meta">Fraticelli Lab • October 2022 – December 2022</p>
-            <ul>
-              <li>Evaluated cell toxicity across varying doses of up to 8 cancer drugs</li>
-              <li>Assisted with procedures involving live mice to study stem cells and their relation to cancer</li>
-            </ul>
+            <p class="info-project">Cancer Drug Toxicity and Stem Cells in Cancer</p>
           </div>
 
           <div class="info-item">
             <h3>Waksman WISE Scholar at Rutgers</h3>
             <p class="info-meta">July 2019 – August 2019</p>
-            <ul>
-              <li>Authored 4 novel DNA sequences directly isolated and analyzed from Lemna minor through PCR, Restriction Enzyme Digests, Gel Electrophoresis, and bioinformatic tools</li>
-            </ul>
+            <p class="info-project">DNA Sequence Isolation and Analysis from Lemna minor</p>
+          </div>
           </div>
         </div>
       </section>
@@ -129,13 +88,10 @@
   </main>
 
   <div id="site-footer"></div>
-  
+
   <script src="js/include-partials.js"></script>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/navbar.js"></script>
-  <script src="js/canvas-shapes.js"></script>
-  <script src="js/canvas-animate.js"></script>
-  <script src="js/light-mode.js"></script>
+  <script src="js/theme.js"></script>
 
 </body>
 

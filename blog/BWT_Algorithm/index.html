@@ -9,7 +9,7 @@
 <meta name="author" content="Chyi Ricketts">
 <meta name="dcterms.date" content="2025-07-16">
 
-<title>The Burrows-Wheeler Transform – Blog</title>
+<title>The Burrows-Wheeler Transform – Write-ups</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -106,12 +106,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<meta name="theme-color" content="#0b1016">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
 <script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
-<link rel="stylesheet" href="../../css/variables.css">
-<link rel="stylesheet" href="../../css/navbar.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/blog.css">
 </head>
 
 <body class="quarto-light">
@@ -143,171 +151,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content" id="quarto-document-content">
 <nav class="navigation">
+  <div class="wrap nav-container">
+    <a class="nav-brand" href="../../">Chyi Ricketts</a>
 
-  <div class="nav-container">
-
-
-
-    <!-- Mobile toggle -->
-
-    <div class="nav-mobile" id="nav-toggle">☰</div>
-
-
-
-    <!-- LEFT LINKS -->
+    <button class="nav-mobile" id="nav-toggle" aria-label="Open menu">☰</button>
 
     <ul class="nav-left">
-
-    <li><a href="https://chyiricketts.onrender.com">Home</a></li>
-
-    <li><a href="https://chyiricketts.onrender.com/education.html">Education</a></li>
-
-    <li><a href="https://chyiricketts.onrender.com/experience.html">Experience</a></li>
-
-    <li><a href="https://chyiricketts.onrender.com/blog/">Projects</a></li>
-
+      <li><a href="../../experience.html">Experience</a></li>
+      <li><a href="../../education.html">Education</a></li>
+      <li><a href="../../blog/">Write-ups</a></li>
+      <li><a href="https://github.com/chyiricketts" target="_blank">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/chyi-ricketts/" target="_blank">LinkedIn</a></li>
+      <li><a class="nav-cv" href="../../files/RICKETTS_Chyi_CV.pdf" target="_blank">CV ↓</a></li>
     </ul>
 
-
-
-    <!-- RIGHT ICONS -->
-
-    <div class="nav-right">
-
-
-
-
-
-      <!-- REMOVED FOR QUARTO PAGES
-
-      <button class="theme-toggle" aria-label="Toggle theme">
-
-        <img src="https://chyiricketts.onrender.com/logoimg/sun.svg" class="nav-icon" />
-
-      </button>
-
-      -->
-
-
-
-
-
-      <a href="mailto:chyi.ricketts@gmail.com">
-
-        <img src="https://chyiricketts.onrender.com/logoimg/email.svg" class="nav-icon">
-
-      </a>
-
-
-
-      <a href="https://www.linkedin.com/in/chyi-ricketts/">
-
-        <img src="https://chyiricketts.onrender.com/logoimg/linkedin.svg" class="nav-icon">
-
-      </a>
-
-
-
-      <a href="https://github.com/chyiricketts">
-
-        <img src="https://chyiricketts.onrender.com/logoimg/github.svg" class="nav-icon">
-
-      </a>
-
-
-
-      <a href="#">
-
-        <img src="https://chyiricketts.onrender.com/logoimg/search.svg" class="nav-icon">
-
-      </a>
-
-    </div>
-
-
-
+    <button class="theme-toggle" aria-label="Switch between light and dark mode">
+      <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"></path>
+      </svg>
+    </button>
   </div>
-
 </nav>
-
-
-
-
-
 <script>
-
-  document.body.classList.add('quarto-page');
-
-
-
-  // scrolling logic to disappear on scroll down
-
-  const navToggle = document.getElementById("nav-toggle");
-
-  const navLeft = document.querySelector(".nav-left");
-
-
-
-  navToggle.addEventListener("click", () => {
-
-      navLeft.classList.toggle("active");
-
-  });
-
-
-
-
-
-  let lastScrollY = window.scrollY;
-
-
-
-  const navbar = document.querySelector(".navigation");
-
-
-
-  window.addEventListener("scroll", () => {
-
-
-
-      // current position
-
-      const currentScrollY = window.scrollY;
-
-
-
-      // scrolling DOWN
-
-      if(currentScrollY > lastScrollY &&
-
-        currentScrollY > 80) {
-
-
-
-          navbar.classList.add("nav-hidden");
-
-      }
-
-
-
-      // scrolling UP
-
-      else {
-
-
-
-          navbar.classList.remove("nav-hidden");
-
-      }
-
-
-
-      // update last position
-
-      lastScrollY = currentScrollY;
-
-  });
-
+  // Move nav to the top of the page
+  (function () {
+    var nav = document.currentScript.previousElementSibling;
+    document.body.insertBefore(nav, document.body.firstChild);
+  })();
 </script>
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -315,8 +186,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 class="title">The Burrows-Wheeler Transform</h1>
 <p class="subtitle lead">An interactive exploration of the BWT algorithm</p>
   <div class="quarto-categories">
+    <div class="quarto-category">Deep dive</div>
     <div class="quarto-category">Bioinformatics</div>
-    <div class="quarto-category">Tutorial</div>
   </div>
   </div>
 
@@ -773,6 +644,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
+<footer>
+  <div class="wrap">
+    <p>© 2026 Chyi Ricketts</p>
+    <p>chyi.ricketts@gmail.com</p>
+  </div>
+</footer>
+<script>
+  // Move footer to the end of the page
+  (function () {
+    var footer = document.currentScript.previousElementSibling;
+    document.body.appendChild(footer);
+  })();
+</script>
+
+<!-- Site scripts -->
+<script src="../../js/navbar.js"></script>
+<script src="../../js/theme.js"></script>
+<script>document.dispatchEvent(new Event("partials:loaded"));</script>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIEhlbHBlciBGdW5jdGlvbnNcblxuZnVuY3Rpb24gY2xlYW5JbnB1dChzKSB7XG4gIHMgPSBzLnJlcGxhY2VBbGwoXCIgXCIsIFwiXCIpXG4gIHMgPSBzLnJlcGxhY2VBbGwoXCIkXCIsIFwiXCIpXG4gIHMgPSBzICsgXCIkXCJcbiAgcmV0dXJuIHNcbn1cblxuZnVuY3Rpb24gZ2V0Um90YXRpb25zKHMpIHtcbiAgY29uc3QgbiA9IHMubGVuZ3RoO1xuICByZXR1cm4gQXJyYXkuZnJvbSh7bGVuZ3RoOiBufSwgKF8sIGspID0+XG4gICAgQXJyYXkuZnJvbSh7bGVuZ3RoOiBufSwgKF8sIGkpID0+IHNbKGkgKyBrKSAlIG5dKS5qb2luKFwiXCIpXG4gICk7XG59XG5cbmZ1bmN0aW9uIGdldFNvcnRlZFJvdGF0aW9ucyhzKSB7XG4gIHJldHVybiBnZXRSb3RhdGlvbnMocykuc29ydCgpO1xufVxuXG5mdW5jdGlvbiBjb21wdXRlQldUKHMpIHtcbiAgcmV0dXJuIGdldFNvcnRlZFJvdGF0aW9ucyhzKVxuICAgIC5tYXAociA9PiByW3IubGVuZ3RoIC0gMV0pXG4gICAgLmpvaW4oXCJcIik7XG59XG5cbmZ1bmN0aW9uIGJ1aWxkVGFibGUocm90YXRpb25zLCBuKSB7XG4gIGNvbnN0IHRib2R5ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcInRib2R5XCIpXG5cbiAgcm90YXRpb25zLmZvckVhY2goKHJvdGF0aW9uKSA9PiB7XG4gICAgY29uc3QgdHIgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwidHJcIilcbiAgICBcbiAgICByb3RhdGlvbi5zcGxpdChcIlwiKS5mb3JFYWNoKChjaGFyLCBjb2xJbmRleCkgPT4ge1xuICAgICAgY29uc3QgdGQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwidGRcIilcbiAgICAgIHRkLnRleHRDb250ZW50ID0gY2hhclxuXG4gICAgICB0ZC5zdHlsZS5jc3NUZXh0ID0gYFxuICAgICAgICBwYWRkaW5nOiA2cHggMThweDtcbiAgICAgICAgZm9udC1mYW1pbHk6IG1vbm9zcGFjZTtcbiAgICAgICAgZm9udC1zaXplOiAxLjFlbTtcbiAgICAgICAgdGV4dC1hbGlnbjogY2VudGVyO1xuICAgICAgYFxuXG4gICAgICAvLyAkIGhpZ2hsaWdodGluZ1xuICAgICAgaWYgKGNoYXIgPT09IFwiJFwiKSB7XG4gICAgICAgIHRkLnN0eWxlLmNvbG9yID0gXCIjMDM2OWExXCJcbiAgICAgICAgdGQuc3R5bGUuZm9udFdlaWdodCA9IFwiYm9sZFwiXG4gICAgICB9XG5cbiAgICAgIC8vIEZpcnN0IGNvbHVtbiDihpIgYmx1ZVxuICAgICAgaWYgKGNvbEluZGV4ID09PSAwKSB7XG4gICAgICAgIHRkLnN0eWxlLmJhY2tncm91bmRDb2xvciA9IFwiI2UwZjJmZVwiXG4gICAgICAgIHRkLnN0eWxlLmZvbnRXZWlnaHQgPSBcImJvbGRcIlxuICAgICAgICB0ZC5zdHlsZS5jb2xvciA9IFwiIzAzNjlhMVwiXG4gICAgICB9XG5cbiAgICAgIC8vIExhc3QgY29sdW1uIOKGkiBpbmRpZ29cbiAgICAgIGlmIChjb2xJbmRleCA9PT0gbiAtIDEpIHtcbiAgICAgICAgdGQuc3R5bGUuYmFja2dyb3VuZENvbG9yID0gXCIjNGY0NmU1XCJcbiAgICAgICAgdGQuc3R5bGUuY29sb3IgPSBcIndoaXRlXCJcbiAgICAgICAgdGQuc3R5bGUuZm9udFdlaWdodCA9IFwiYm9sZFwiXG4gICAgICB9XG5cbiAgICAgIHRyLmFwcGVuZENoaWxkKHRkKVxuICAgIH0pXG5cbiAgICB0Ym9keS5hcHBlbmRDaGlsZCh0cilcbiAgfSlcblxuICBjb25zdCB0YWJsZSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJ0YWJsZVwiKVxuICB0YWJsZS5zdHlsZS5jc3NUZXh0ID0gYFxuICAgIGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7XG4gICAgbWFyZ2luLXRvcDogMC41cmVtO1xuICBgXG4gIHRhYmxlLmFwcGVuZENoaWxkKHRib2R5KVxuXG4gIHJldHVybiB0YWJsZVxufVxuXG5mdW5jdGlvbiBpbnZlcnNlQldUU3RlcHMoYnd0KSB7XG4gIGNvbnN0IG4gPSBid3QubGVuZ3RoXG4gIGxldCBtYXRyaXggPSBid3Quc3BsaXQoXCJcIikuc29ydCgpXG4gIFxuICBjb25zdCBzdGVwcyA9IFttYXRyaXhdICAvLyBzdGVwIDA6IGp1c3Qgc29ydGVkIHNpbmdsZSBjaGFyc1xuICBcbiAgZm9yIChsZXQgaSA9IDA7IGkgPCBuIC0gMTsgaSsrKSB7XG4gICAgbWF0cml4ID0gbWF0cml4Lm1hcCgocm93LCBqKSA9PiBid3Rbal0gKyByb3cpXG4gICAgbWF0cml4ID0gbWF0cml4LnNvcnQoKVxuICAgIHN0ZXBzLnB1c2gobWF0cml4KVxuICB9XG4gIFxuICByZXR1cm4gc3RlcHNcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIEludGVyYWN0aXZlIEVsZW1lbnQ6IEJ1aWxkaW5nIEJXTSBhbmQgb2J0YWluaW5nIEJXVCB3aXRoIHVzZXIgaW5wdXQgdGV4dFxudmlld29mIHVzZXJJbnB1dCA9IElucHV0cy50ZXh0KHtcbiAgbGFiZWw6IFwiWW91ciBzdHJpbmc6XCIsXG4gIHBsYWNlaG9sZGVyOiBcInRyeSBiYW5hbmFcIixcbiAgdmFsdWU6IFwiYmFuYW5hXCJcbn0pXG5cbmNsZWFuZWQgPSBjbGVhbklucHV0KHVzZXJJbnB1dClcbnJvdGF0aW9ucyA9IGdldFJvdGF0aW9ucyhjbGVhbmVkKVxuc29ydGVkUm90YXRpb25zID0gZ2V0U29ydGVkUm90YXRpb25zKGNsZWFuZWQpXG5id3QgPSBjb21wdXRlQldUKGNsZWFuZWQpXG5uID0gY2xlYW5lZC5sZW5ndGhcblxuLy8gQ3JlYXRlcyBhIGZsZXhib3ggdmlldyBvZiBhbiB1bnNvcnRlZCBtYXRyaXgsIHNvcnRlZCBtYXRyaXgsIGFuZCByZXN1bHRpbmcgQldUIGFsbCBmcm9tIHRoZSBnaXZlbiBzdHJpbmcuXG57XG4gIGNvbnN0IHVuc29ydGVkID0gcm90YXRpb25zXG4gIGNvbnN0IHNvcnRlZCA9IHNvcnRlZFJvdGF0aW9uc1xuXG4gIGlmICghY2xlYW5lZCB8fCBjbGVhbmVkLmxlbmd0aCA8PSAxKSBcbiAgICByZXR1cm4gaHRtbGA8cD5QbGVhc2UgZW50ZXIgYSBzdHJpbmcgYWJvdmUuPC9wPmBcblxuICBjb25zdCB0YWJsZTEgPSBidWlsZFRhYmxlKHVuc29ydGVkLCBuKVxuICBjb25zdCB0YWJsZTIgPSBidWlsZFRhYmxlKHNvcnRlZCwgbilcblxuICByZXR1cm4gaHRtbGBcbiAgICA8ZGl2IHN0eWxlPVwiZGlzcGxheTogZmxleDsgZ2FwOiAycmVtOyBmbGV4LXdyYXA6IHdyYXA7XCI+XG4gICAgICA8ZGl2PlxuICAgICAgICA8aDQ+4pGgIFdyaXRlIGRvd24gYWxsIHJvdGF0aW9uczwvaDQ+XG4gICAgICAgICR7dGFibGUxfVxuICAgICAgPC9kaXY+XG4gICAgICA8ZGl2PlxuICAgICAgICA8aDQ+4pGhIFNvcnQgc3RyaW5ncyAocm93LXdpc2UpPC9oND5cbiAgICAgICAgJHt0YWJsZTJ9XG4gICAgICA8L2Rpdj5cbiAgICAgIDxkaXY+XG4gICAgICAgIDxoND7ikaIgQldUIGlzIHRoZSBsYXN0IGNvbHVtbjwvaDQ+XG4gICAgICAgIDxwIHN0eWxlPVwiZm9udC1mYW1pbHk6IG1vbm9zcGFjZTsgZm9udC1zaXplOiAxLjJlbTtcIj4ke2J3dH08L3A+XG4gICAgICA8L2Rpdj5cbiAgICA8L2Rpdj5cbiAgYFxufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiLy8gSW50ZXJhY3RpdmUgRWxlbWVudDogUmV2ZXJzaW5nIEJXVCB1c2luZyBCV00gYW5kIGludGVyYWN0aXZlIHNsaWRlclxudmlld29mIHN0ZXAgPSBJbnB1dHMucmFuZ2UoWzAsIG4tMV0sIHtcbiAgc3RlcDogMSxcbiAgbGFiZWw6IFwiU3RlcFwiLFxuICB2YWx1ZTogbi0xXG59KVxuXG5hbGxTdGVwcyA9IGludmVyc2VCV1RTdGVwcyhid3QpXG5cbntcbiAgY29uc3QgY3VycmVudE1hdHJpeCA9IGFsbFN0ZXBzW3N0ZXBdXG4gIGNvbnN0IGNvbHMgPSBjdXJyZW50TWF0cml4WzBdLmxlbmd0aFxuXG4gIHJldHVybiBodG1sYFxuICAgIDxkaXY+XG4gICAgICA8cD5TdGVwICR7c3RlcH0gb2YgJHtuLTF9PC9wPlxuICAgICAgJHtidWlsZFRhYmxlKGN1cnJlbnRNYXRyaXgsIGNvbHMpfVxuICAgICAgJHtzdGVwID09PSBuLTEgPyBodG1sYDxwPuKchSBPcmlnaW5hbCBzdHJpbmc6IDxzdHJvbmc+JHtjdXJyZW50TWF0cml4LmZpbmQocm93ID0+IHJvdy5zbGljZSgtMSkgPT09IFwiJFwiKX08L3N0cm9uZz48L3A+YCA6IFwiXCJ9XG4gICAgPC9kaXY+XG4gIGBcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIEludGVyYWN0aXZlIEVsZW1lbnQ6IExGIE1hcHBpbmcgVmlzdWFsaXphdGlvblxuLy8gRklYOiBHdWFyZCBjbGF1c2UgbW92ZWQgdG8gVE9QLCBiZWZvcmUgYW55IHZhcmlhYmxlIGRlY2xhcmF0aW9uc1xuLy8gICAgICB0aGF0IGRlcGVuZCBvbiBzb3J0ZWRSb3RhdGlvbnMsIHByZXZlbnRpbmcgdGhlIGZvckVhY2gtb24tdW5kZWZpbmVkIGNyYXNoLlxue1xuICBpZiAoIWNsZWFuZWQgfHwgY2xlYW5lZC5sZW5ndGggPD0gMSlcbiAgICByZXR1cm4gaHRtbGA8cD5QbGVhc2UgZW50ZXIgYSBzdHJpbmcgYWJvdmUuPC9wPmBcblxuICAvLyBTYWZlIHRvIGFjY2VzcyBzb3J0ZWRSb3RhdGlvbnMgb25seSBhZnRlciB0aGUgZ3VhcmQgcGFzc2VzXG4gIGNvbnN0IHNvcnRlZDIgPSBzb3J0ZWRSb3RhdGlvbnMgPz8gW11cblxuICBjb25zdCBGID0gc29ydGVkMi5tYXAociA9PiByWzBdKVxuICBjb25zdCBMID0gc29ydGVkMi5tYXAociA9PiByW3IubGVuZ3RoIC0gMV0pXG5cbiAgY29uc3QgdGhlYWQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwidGhlYWRcIilcbiAgY29uc3QgaGVhZGVyUm93ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcInRyXCIpXG4gIDtbXCJGXCIsIFwiTFwiXS5mb3JFYWNoKGxhYmVsID0+IHtcbiAgICBjb25zdCB0aCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJ0aFwiKVxuICAgIHRoLnRleHRDb250ZW50ID0gbGFiZWxcbiAgICB0aC5zdHlsZS5jc3NUZXh0ID0gYFxuICAgICAgcGFkZGluZzogNHB4IDIwcHg7XG4gICAgICBmb250LWZhbWlseTogbW9ub3NwYWNlO1xuICAgICAgY29sb3I6ICM0ZjQ2ZTU7XG4gICAgICBib3JkZXItYm90dG9tOiAycHggc29saWQgI2U1ZTdlYjtcbiAgICBgXG4gICAgaGVhZGVyUm93LmFwcGVuZENoaWxkKHRoKVxuICB9KVxuICB0aGVhZC5hcHBlbmRDaGlsZChoZWFkZXJSb3cpXG5cbiAgY29uc3QgdGJvZHkgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwidGJvZHlcIilcblxuICBGLmZvckVhY2goKGZDaGFyLCByb3dJbmRleCkgPT4ge1xuICAgIGNvbnN0IHRyID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcInRyXCIpXG5cbiAgICBjb25zdCB0ZEYgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwidGRcIilcbiAgICB0ZEYudGV4dENvbnRlbnQgPSBmQ2hhclxuICAgIHRkRi5zdHlsZS5jc3NUZXh0ID0gYFxuICAgICAgcGFkZGluZzogOHB4IDIwcHg7XG4gICAgICBmb250LWZhbWlseTogbW9ub3NwYWNlO1xuICAgICAgZm9udC1zaXplOiAxLjJlbTtcbiAgICAgIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgIGJvcmRlci1ib3R0b206IDFweCBzb2xpZCAjZjNmNGY2O1xuICAgIGBcblxuICAgIGNvbnN0IHRkTCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJ0ZFwiKVxuICAgIHRkTC50ZXh0Q29udGVudCA9IExbcm93SW5kZXhdXG4gICAgdGRMLnN0eWxlLmNzc1RleHQgPSBgXG4gICAgICBwYWRkaW5nOiA4cHggMjBweDtcbiAgICAgIGZvbnQtZmFtaWx5OiBtb25vc3BhY2U7XG4gICAgICBmb250LXNpemU6IDEuMmVtO1xuICAgICAgdGV4dC1hbGlnbjogY2VudGVyO1xuICAgICAgY3Vyc29yOiBwb2ludGVyO1xuICAgICAgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkICNmM2Y0ZjY7XG4gICAgYFxuXG4gICAgdGRGLmFkZEV2ZW50TGlzdGVuZXIoXCJtb3VzZW92ZXJcIiwgKCkgPT4ge1xuICAgICAgdHIuc3R5bGUuYmFja2dyb3VuZENvbG9yID0gXCIjZTBmMmZlXCJcbiAgICB9KVxuXG4gICAgdGRGLmFkZEV2ZW50TGlzdGVuZXIoXCJtb3VzZW91dFwiLCAoKSA9PiB7XG4gICAgICB0ci5zdHlsZS5iYWNrZ3JvdW5kQ29sb3IgPSBcIlwiXG4gICAgfSlcblxuICAgIHRyLmFwcGVuZENoaWxkKHRkRilcbiAgICB0ci5hcHBlbmRDaGlsZCh0ZEwpXG4gICAgdGJvZHkuYXBwZW5kQ2hpbGQodHIpXG4gIH0pXG5cbiAgY29uc3QgdGFibGUgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwidGFibGVcIilcbiAgdGFibGUuc3R5bGUuY3NzVGV4dCA9IGBcbiAgICBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlO1xuICAgIG1hcmdpbi10b3A6IDFyZW07XG4gIGBcbiAgdGFibGUuYXBwZW5kQ2hpbGQodGhlYWQpXG4gIHRhYmxlLmFwcGVuZENoaWxkKHRib2R5KVxuXG4gIHJldHVybiB0YWJsZVxufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCd1c2VySW5wdXQnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc3RlcCcpIn1dfQ==
 </script>

@@ -1,211 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-    <title>Chyi Ricketts | Computational Biologist</title>
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <link href='https://fonts.googleapis.com/css?family=Varela Round' rel='stylesheet'>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chyi Ricketts | Computational Biologist</title>
+  <meta name="description" content="Chyi Ricketts, computational biologist working on cancer multi-omics, drug discovery and image analysis.">
+  <meta name="theme-color" content="#0b1016">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body>
-  
+
   <div id="site-nav"></div>
 
   <main>
 
-    <canvas id="shapes"></canvas>
-    
-    <div class = "center-all">
-        
-        <div class = "title-text">
-            <h1>Chyi Ricketts</h1>
-            <p>Computational Biologist</p>        
-        </div>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <canvas class="hero-canvas" id="helix" aria-hidden="true"></canvas>
 
-        <div class="about-section">
-          <img src="images/DKU Headshot.jpg" id="about-img">
-          <div class="about-text">
-            <h2>About Me</h2>
-            <p>I'm Chyi Ricketts, a recent Master's graduate in Cancer Informatics at Imperial College London. 
-                I'm a computational biologist focused on cancer research, 
-                specifically using computational methods to turn the flood of biological 
-                data we now generate into something clinically meaningful. 
-                My work so far spans bioinformatics and drug discovery, 
-                with a foundation in wet-lab molecular biology that keeps me grounded 
-                in the biology behind the code. 
-                I'm currently looking for the right opportunity to contribute and keep learning. 
-                Always happy to connect.</p>
-            <div class="about-buttons">
-              <a href="experience.html" class="btn btn-outline">View Full CV</a>
-              <a href="blog/" class="btn btn-outline">View Projects</a>
-            </div>
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <div class="hero-id">
+            <img src="images/DKU Headshot.jpg" alt="Chyi Ricketts">
+            <p>Computational biologist<br>Boston, MA</p>
+          </div>
+
+          <h1 class="hero-name">Chyi Ricketts</h1>
+
+          <p class="hero-lead">I'm a computational biologist focused on cancer research, using computational
+            methods to turn the flood of biological data we now generate into something clinically
+            meaningful. My work spans bioinformatics and drug discovery, with a foundation in wet-lab
+            molecular biology that keeps me grounded in the biology behind the code.</p>
+
+          <dl class="hero-now">
+            <dt>now</dt>
+            <dd>Bioinformatics Analyst · Zhang Lab, Boston University</dd>
+            <dt class="alt">mres</dt>
+            <dd>Cancer Informatics · Imperial College London · Distinction</dd>
+          </dl>
+
+          <div class="btn-row">
+            <a href="#work" class="btn btn-primary">See my work</a>
+            <a href="files/RICKETTS_Chyi_CV.pdf" target="_blank" class="btn">Download CV</a>
+            <a href="#contact" class="btn">Contact</a>
           </div>
         </div>
-    </div>
 
-    <div class="domain-sections-wrap">
-    <section class="info-section">
-        <div class="info-inner">
-        <h2>Technical Toolkit</h2>
-        <div class="expertise-table">
-
-            <div class="expertise-col">
-            <h3>Languages & Tools</h3>
-            <ul>
-                <li>Python</li>
-                <li>R / RStudio</li>
-                <li>HTML / CSS</li>
-                <li>JavaScript</li>
-                <li>Linux / HPC</li>
-                <li>Git / GitHub</li>
-                <li>Docker</li>
-                <li>Nextflow</li>
-                <li>SQL</li>
-                <li>AWS</li>
-            </ul>
-            </div>
-
-            <div class="expertise-col">
-            <h3>Bioinformatics</h3>
-            <ul>
-                <li>Multi-omics data integration</li>
-                <li>TCGA data analysis</li>
-                <li>Survival analysis (Cox regression)</li>
-                <li>CNV analysis</li>
-                <li>DNA methylation analysis</li>
-                <li>RPPA/proteomics analysis</li>
-                <li>DESeq2 / edgeR</li>
-                <li>Sequence alignment</li>
-                <li>Binding affinity prediction</li>
-            </ul>
-            </div>
-
-            <div class="expertise-col">
-            <h3>Machine Learning</h3>
-            <ul>
-                <li>scikit-learn</li>
-                <li>RF / SVR / XGBoost</li>
-                <li>PyTorch</li>
-                <li>TensorFlow</li>
-                <li>GNNs (GATv2)</li>
-                <li>ML Scoring Functions</li>
-                <li>Cell Segmentation</li>
-                <li>Cellpose / StarDist</li>
-                <li>Model benchmarking & evaluation</li>
-            </ul>
-            </div>
-
-            <div class="expertise-col">
-            <h3>Molecular Biology</h3>
-            <ul>
-                <li>Cell Culture</li>
-                <li>PCR / RT-qPCR</li>
-                <li>Gel electrophoresis</li>
-                <li>Flow cytometry</li>
-                <li>siRNA/RNAi knockdown</li>
-                <li>CRISPR knock-in tagging</li>
-                <li>Confocal & fluorescent microscopy</li>
-                <li>Zebrafish embryo microinjection</li>
-            </ul>
-            </div>
-
-        </div>
-        </div>
+        <div class="hero-art" aria-hidden="true"></div>
+      </div>
     </section>
 
-    <section class="info-section">
-        <div class="info-inner">
-        <h2>Selected Projects</h2>
-        <div class="project-cards">
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">Selected work</h2>
+          <a class="section-link" href="blog/">All write-ups →</a>
+        </div>
 
-            <div class="project-card">
-            <div class="project-card-img">
-                <img src="blog/Biomarker_Project/Cover_DNA.jpg" alt="ARSI as a Candidate Biomarker in Glioblastoma thumbnail">
-            </div>
-            <div class="project-card-body">
-                <h3><a href="blog/Biomarker_Project/" class="stretched-link">ARSI as a Candidate Biomarker in Glioblastoma</a></h3>
-                <div class="project-tags">
-                <span class="project-tag">Papers</span>
-                <span class="project-tag">Bioinformatics</span>
-                </div>
-                <p>A multi-omics investigation using TCGA data to identify ARSI as a candidate biomarker in Glioblastoma.</p>
-                <div class="project-links">
-                <a href="blog/Biomarker_Project/" class="btn btn-outline">
-                    Write-up
-                </a>
-                <a href="https://github.com/chyiricketts/TCGA_NovelBiomarker"
-                    target="_blank" class="btn btn-outline">
-                    GitHub
-                </a>
-                </div>
-            </div>
-            </div>
+        <div class="figure">
 
-            <div class="project-card">
-            <div class="project-card-img">
-                <img src="blog/MRes_Project/Cover_Pymol.png" alt="Target Specific Scoring Functions thumbnail">
+          <article class="panel">
+            <a class="panel-img" href="blog/Biomarker_Project/">
+              <img src="blog/Biomarker_Project/Cover_DNA.jpg" alt="DNA double helix illustration">
+              <span class="panel-letter">A</span>
+            </a>
+            <h3><a href="blog/Biomarker_Project/">ARSI in glioblastoma</a></h3>
+            <p>A multi-omics investigation using TCGA data to identify ARSI as a candidate prognostic biomarker in glioblastoma.</p>
+            <p class="tools">tcga · cox · kaplan-meier</p>
+            <div class="panel-links">
+              <a href="blog/Biomarker_Project/">Write-up →</a>
+              <a href="https://github.com/chyiricketts/TCGA_NovelBiomarker" target="_blank">Code</a>
             </div>
-            <div class="project-card-body">
-                <h3><a href="blog/MRes_Project/" class="stretched-link">Target Specific Scoring Functions</a></h3>
-                <div class="project-tags">
-                <span class="project-tag">Papers</span>
-                <span class="project-tag">Bioinformatics</span>
-                </div>
-                <p>Target-specific Machine Learning Scoring Functions have the potential to improve upon current generalizable scoring functions, particularly for lead optimization.</p>
-                <div class="project-links">
-                <a href="blog/MRes_Project/" class="btn btn-outline">
-                    Write-up
-                </a>
-                <a href="https://github.com/chyiricketts/Target-Specific_BAP_Prediction"
-                    target="_blank" class="btn btn-outline">
-                    GitHub
-                </a>
-                </div>
-            </div>
-            </div>
+          </article>
 
-            <div class="project-card">
-            <div class="project-card-img">
-                <img src="blog/SW_Project/Cover_Cells.jpg" alt="Cellular Segmentation thumbnail">
+          <article class="panel">
+            <a class="panel-img" href="blog/MRes_Project/">
+              <img src="blog/MRes_Project/Cover_Pymol.png" alt="Protein–ligand complex rendered in PyMOL">
+              <span class="panel-letter">B</span>
+            </a>
+            <h3><a href="blog/MRes_Project/">Target-specific scoring functions</a></h3>
+            <p>Machine-learning scoring functions trained per target, aiming to improve on generic models for lead optimization.</p>
+            <p class="tools">gatv2 · xgboost · rdkit</p>
+            <div class="panel-links">
+              <a href="blog/MRes_Project/">Write-up →</a>
+              <a href="https://github.com/chyiricketts/Target-Specific_BAP_Prediction" target="_blank">Code</a>
             </div>
-            <div class="project-card-body">
-                <h3><a href="blog/SW_Project/" class="stretched-link">Cellular Segmentation</a></h3>
-                <div class="project-tags">
-                <span class="project-tag">Papers</span>
-                <span class="project-tag">Bioinformatics</span>
-                </div>
-                <p>A comparative evaluation of leading cellular segmentation tools and the development of a web-based application for segmentation visualization and analysis.</p>
-                <div class="project-links">
-                <a href="blog/SW_Project/" class="btn btn-outline">
-                    Write-up
-                </a>
-                <a href="https://github.com/chyiricketts/SW_CellVis"
-                    target="_blank" class="btn btn-outline">
-                    GitHub
-                </a>
-                </div>
+          </article>
+
+          <article class="panel">
+            <a class="panel-img" href="blog/SW_Project/">
+              <img src="blog/SW_Project/Cover_Cells.jpg" alt="Microscopy image of cells beside its segmentation mask">
+              <span class="panel-letter">C</span>
+            </a>
+            <h3><a href="blog/SW_Project/">Cellular segmentation</a></h3>
+            <p>A comparative evaluation of leading segmentation tools, plus a web app for visualizing and analyzing the results.</p>
+            <p class="tools">cellpose · ilastik · sam</p>
+            <div class="panel-links">
+              <a href="blog/SW_Project/">Write-up →</a>
+              <a href="https://sw-cellvis.onrender.com/" target="_blank">Web app</a>
+              <a href="https://github.com/chyiricketts/SW_CellVis" target="_blank">Code</a>
             </div>
+          </article>
+
+          <article class="panel">
+            <a class="panel-img" href="blog/NuCLS_Segmentation/">
+              <img src="blog/NuCLS_Segmentation/Cover_Segmentation.png" alt="H&amp;E histology with segmented nuclei outlined">
+              <span class="panel-letter">D</span>
+            </a>
+            <h3><a href="blog/NuCLS_Segmentation/">Nucleus segmentation</a></h3>
+            <p>Benchmarking six pretrained models on the NuCLS dataset of breast cancer histology.</p>
+            <p class="tools">h&amp;e · nucls · histology</p>
+            <div class="panel-links">
+              <a href="blog/NuCLS_Segmentation/">Write-up →</a>
+              <a href="https://github.com/chyiricketts/NuCLS_Segmentation" target="_blank">Code</a>
             </div>
+          </article>
 
         </div>
-        </div>
+      </div>
     </section>
-    </div>
+
+    <section class="section" id="contact">
+      <div class="wrap contact">
+        <div>
+          <h2 class="section-title">Get in touch</h2>
+          <p>I'm looking for the right opportunity to contribute and keep learning. Always happy to connect.</p>
+        </div>
+        <div class="contact-list">
+          <a href="mailto:chyi.ricketts@gmail.com"><span>email</span>chyi.ricketts@gmail.com</a>
+          <a href="https://www.linkedin.com/in/chyi-ricketts/" target="_blank"><span>linkedin</span>in/chyi-ricketts</a>
+          <a href="https://github.com/chyiricketts" target="_blank"><span>github</span>chyiricketts</a>
+          <a href="files/RICKETTS_Chyi_Resume.pdf" target="_blank"><span>resume</span>RICKETTS_Chyi_Resume.pdf</a>
+        </div>
+      </div>
+    </section>
 
   </main>
 
   <div id="site-footer"></div>
 
   <script src="js/include-partials.js"></script>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/navbar.js"></script>
-  <script src="js/canvas-shapes.js"></script>
-  <script src="js/canvas-animate.js"></script>
-  <script src="js/light-mode.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/hero-helix.js"></script>
+  <script src="js/hero-tissue.js"></script>
 
 </body>
 

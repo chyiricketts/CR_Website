@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
-    <title>Chyi Ricketts | Education</title>
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/navbar.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <link href='https://fonts.googleapis.com/css?family=Varela Round' rel='stylesheet'>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chyi Ricketts | Education</title>
+  <meta name="theme-color" content="#0b1016">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body>
@@ -17,24 +21,19 @@
 
   <main>
 
-    <canvas id="shapes"></canvas>
-    
-    <div class = "center-all">
-        
-        <div class = "title-text">
-            <h1>Chyi Ricketts</h1>
-            <div class="about-buttons">
-              <a href="files/RICKETTS_Chyi_Resume.pdf" target="_blank" class="btn btn-outline">Download Resume</a>
-              <a href="files/RICKETTS_Chyi_CV.pdf" target="_blank" class="btn btn-outline">Download CV</a>
-            </div>
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Education</h1>
+        <div class="btn-row">
+          <a href="files/RICKETTS_Chyi_Resume.pdf" target="_blank" class="btn btn-primary">Download Resume</a>
+          <a href="files/RICKETTS_Chyi_CV.pdf" target="_blank" class="btn">Download CV</a>
         </div>
+      </div>
+    </header>
 
-    </div>
-
-    <div class="education-sections-wrap">
     <section class="info-section" id="education">
-      <div class="info-inner">
-        <h2>Education</h2>
+      <div class="wrap">
+        <h2>Degrees</h2>
 
         <div class="info-item">
           <h3>Imperial College London</h3>
@@ -53,7 +52,7 @@
     </section>
 
     <section class="info-section" id="presentations">
-      <div class="info-inner">
+      <div class="wrap">
         <h2>Presentations</h2>
 
         <div class="info-item">
@@ -74,8 +73,9 @@
     </section>
 
       <section class="info-section" id="certs">
-        <div class="info-inner">
+        <div class="wrap">
           <h2>Certifications</h2>
+          <div class="two-col">
 
           <div class="info-item">
             <h3>Data Science & Statistics</h3>
@@ -94,6 +94,14 @@
           </div>
 
           <div class="info-item">
+            <h3>Cloud Computing & DevOps</h3>
+            <ul>
+              <li><a href="files/certs/Datacamp-AWS.pdf">AWS Concepts</a></li>
+              <li><a href="files/certs/Datacamp-IntroDocker.pdf">Docker Fundamentals</a></li>
+            </ul>
+          </div>
+
+          <div class="info-item">
             <h3>Machine Learning & Mathematics</h3>
             <ul>
               <li><a href="files/certs/Coursera-MathForML.pdf">Mathematics for Machine Learning Specialization</a></li>
@@ -106,15 +114,6 @@
           </div>
 
           <div class="info-item">
-            <h3>Cloud Computing & DevOps</h3>
-            <ul>
-              <li><a href="files/certs/Datacamp-AWS.pdf">AWS Concepts</a></li>
-              <li><a href="files/certs/Datacamp-IntroDocker.pdf">Docker Fundamentals</li>
-            </ul>
-          </div>
-
-
-          <div class="info-item">
             <h3>Software Engineering & Databases</h3>
             <ul>
               <li><a href="files/certs/Datamp-IntroGit.pdf">Intro to Git</a></li>
@@ -125,21 +124,18 @@
               <li><a href="files/certs/Datacamp-Plotly.pdf">Intro to Data Visualization with Plotly</a></li>
             </ul>
           </div>
+          </div>
 
         </div>
       </section>
-    </div>
 
   </main>
 
   <div id="site-footer"></div>
-  
+
   <script src="js/include-partials.js"></script>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/navbar.js"></script>
-  <script src="js/canvas-shapes.js"></script>
-  <script src="js/canvas-animate.js"></script>
-  <script src="js/light-mode.js"></script>
+  <script src="js/theme.js"></script>
 
 </body>
 
